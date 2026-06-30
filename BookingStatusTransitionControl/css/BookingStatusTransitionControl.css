@@ -1,0 +1,226 @@
+/* path: BookingStatusTransitionControl/css/BookingStatusTransitionControl.css
+ *
+ * Design B — Quiet Fluent
+ * ───────────────────────
+ * - From-state: white card, 4px left ribbon in the status color.
+ * - Chevron: bare double-chevron glyph (no border, no box).
+ * - Next states: joined segmented group with 3px left ribbon per button,
+ *   rounded corners on the group container only.
+ * - No hover animations (mobile-first; touch users can't hover).
+ * - Click animation: clicked button slides out of the group into the
+ *   from-state slot, fades siblings, while a fresh next-state group
+ *   slides in from the right.
+ */
+
+/* ─── Root container ──────────────────────────────────────────────── */
+.bst-root {
+  width: 100%;
+  font-family: "Segoe UI Variable", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  color: #242424;
+  -webkit-tap-highlight-color: transparent;
+  /* Design tokens */
+  --bst-stroke: #e1dfdd;
+  --bst-fg: #242424;
+  --bst-fg-muted: #8a8886;
+  --bst-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 2px rgba(0, 0, 0, 0.06);
+  /* Default accent if no status color is provided */
+  --bst-clr: #0078d4;
+}
+
+/* Visually hidden but available to assistive technology. */
+.bst-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Main row layout ─────────────────────────────────────────────── */
+.bst-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  padding: 4px 0;
+  position: relative;
+  overflow: hidden;
+}
+.bst-control > * { margin-bottom: 4px; }
+
+/* ─── From-state pill (current status) ────────────────────────────── */
+.bst-from-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px 8px 12px;
+  background: #ffffff;
+  border: 1px solid var(--bst-stroke);
+  border-left: 4px solid var(--bst-clr);
+  border-radius: 6px;
+  min-height: 44px;
+  box-sizing: border-box;
+  box-shadow: var(--bst-shadow-1);
+  user-select: none;
+  white-space: nowrap;
+}
+.bst-status-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bst-fg);
+  white-space: nowrap;
+}
+
+/* ─── Chevron glyph (no box) ──────────────────────────────────────── */
+.bst-chevron {
+  position: relative;
+  z-index: 10;
+  width: 22px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bst-fg-muted);
+}
+.bst-chevron svg {
+  width: 100%;
+  height: 14px;
+  display: block;
+}
+
+/* ─── Joined to-state button group ────────────────────────────────── */
+.bst-to-states {
+  display: inline-flex;
+  border: 1px solid var(--bst-stroke);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--bst-shadow-1);
+}
+
+/* ─── Transition button ───────────────────────────────────────────── */
+.bst-transition-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px 0 14px;
+  height: 44px;
+  min-width: 44px;
+  background: #ffffff;
+  color: var(--bst-fg);
+  border: none;
+  border-right: 1px solid var(--bst-stroke);
+  border-left: 3px solid var(--bst-clr);
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  user-select: none;
+  position: relative;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bst-transition-btn:last-child { border-right: none; }
+.bst-transition-btn:active {
+  background: color-mix(in srgb, var(--bst-clr) 14%, white);
+  color: color-mix(in srgb, var(--bst-clr) 80%, black);
+}
+.bst-btn-label { white-space: nowrap; }
+
+/* ─── Slide-shift commit animation ────────────────────────────────── */
+
+/* Clicked button: detached from the group, slides left to from-state slot,
+ * morphing into a from-state look on the way. */
+.bst-transition-btn--sliding {
+  transition:
+    left 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.45s ease,
+    color 0.45s ease,
+    border-left-width 0.45s ease,
+    padding-left 0.45s ease,
+    box-shadow 0.45s ease;
+  z-index: 5;
+}
+.bst-transition-btn--becoming-from {
+  background: #ffffff !important;
+  color: var(--bst-fg) !important;
+  border-left-width: 4px !important;
+  padding-left: 12px !important;
+  box-shadow: var(--bst-shadow-1);
+}
+
+/* Sibling old buttons fade in place */
+.bst-transition-btn--fading {
+  transition: opacity 0.35s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Old from-state slides off to the left */
+.bst-from-state--departing {
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  opacity: 0;
+}
+
+/* Fresh next-state group slides in from the right */
+.bst-to-states--arriving {
+  animation: bstArriveFromRight 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes bstArriveFromRight {
+  from { transform: translateX(72px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ─── Initial selection (null from-state) ─────────────────────────── */
+.bst-initial-selection { gap: 10px; }
+.bst-initial-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bst-fg-muted);
+  white-space: nowrap;
+  user-select: none;
+  margin-right: 10px;
+}
+
+/* ─── Error message ───────────────────────────────────────────────── */
+.bst-error {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background-color: #fde7e9;
+  border: 1px solid #d13438;
+  color: #a4262c;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 44px;
+}
+
+/* ─── Loading indicator ───────────────────────────────────────────── */
+.bst-loading {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  color: var(--bst-fg-muted);
+  font-size: 13px;
+  font-style: italic;
+  min-height: 44px;
+}
+
+/* ─── Reduced motion: skip the slide choreography ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .bst-transition-btn--sliding,
+  .bst-from-state--departing,
+  .bst-to-states--arriving {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

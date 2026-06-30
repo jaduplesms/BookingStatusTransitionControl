@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="BookingStatusTransitionControl" constructor="BookingStatusTransitionControl" version="0.0.4" display-name-key="BookingStatusTransitionControl" description-key="Renders booking status transitions as horizontal buttons for one-tap status updates on Field Service Mobile." control-type="standard">
+    <external-service-usage enabled="false">
+    </external-service-usage>
+
+    <!-- Primary bound property: the BookingStatus lookup on the booking record.
+         Named "value" to satisfy the model-driven form framework requirement. -->
+    <property name="value" display-name-key="Value" description-key="Lookup field bound to BookingStatus." of-type="Lookup.Simple" usage="bound" required="true" />
+
+    <!-- Schema name of the custom transition table (e.g. jdp_bookingstatustransition).
+         The control queries this table to discover valid status transitions. -->
+    <property name="transitionTable" display-name-key="Transition Table" description-key="Schema name of the table that stores booking status transitions (e.g. jdp_bookingstatustransition)." of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- Field name on the transition table that holds the 'from' booking status name
+         (e.g. jdp_validstatefrom). -->
+    <property name="fromStateFieldName" display-name-key="From State Field" description-key="Field name on the transition table for the from-state value (e.g. jdp_validstatefrom)." of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- Field name on the transition table that holds the comma-separated 'to' status names
+         (e.g. jdp_validstateto). -->
+    <property name="toStateFieldName" display-name-key="To State Field" description-key="Field name on the transition table for the comma-separated to-state values (e.g. jdp_validstateto)." of-type="SingleLine.Text" usage="input" required="false" />
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/BookingStatusTransitionControl.css" order="1" />
+    </resources>
+
+    <!-- WebAPI is required to query the transition table and bookingstatus records.
+         context.webAPI.retrieveMultipleRecords works offline when entities are in the Mobile Offline Profile. -->
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

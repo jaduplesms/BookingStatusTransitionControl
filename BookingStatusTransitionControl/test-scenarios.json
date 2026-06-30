@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 3,
+  "scenarios": [
+    {
+      "schemaVersion": 2,
+      "name": "Happy Path - Scheduled",
+      "savedAt": "2026-04-03T00:00:00Z",
+      "propertyValues": {
+        "value": [
+          {
+            "id": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "entityType": "bookingstatus"
+          }
+        ],
+        "transitionTable": "jdp_bookingstatustransition",
+        "fromStateFieldName": "jdp_validstatefrom",
+        "toStateFieldName": "jdp_validstateto"
+      },
+      "network": {
+        "mode": "online"
+      },
+      "device": {
+        "preset": "desktop"
+      },
+      "isControlDisabled": false,
+      "dataSource": "mock",
+      "dataRecords": {
+        "bookingstatus": [
+          {
+            "bookingstatusid": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#0078D4"
+          },
+          {
+            "bookingstatusid": "690970002-0002-0000-0000-000000000002",
+            "name": "Traveling",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#8764B8"
+          },
+          {
+            "bookingstatusid": "690970002-0003-0000-0000-000000000003",
+            "name": "In Progress",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#FF8C00"
+          },
+          {
+            "bookingstatusid": "690970002-0004-0000-0000-000000000004",
+            "name": "On Break",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#A0A0A0"
+          },
+          {
+            "bookingstatusid": "690970002-0005-0000-0000-000000000005",
+            "name": "Completed",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#107C10"
+          },
+          {
+            "bookingstatusid": "690970002-0006-0000-0000-000000000006",
+            "name": "Canceled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#D13438"
+          }
+        ],
+        "jdp_bookingstatustransition": [
+          {
+            "jdp_bookingstatustransitionid": "t0000001",
+            "jdp_validstatefrom": "Scheduled",
+            "jdp_validstateto": "Traveling, Canceled"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000002",
+            "jdp_validstatefrom": "Traveling",
+            "jdp_validstateto": "In Progress, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000003",
+            "jdp_validstatefrom": "In Progress",
+            "jdp_validstateto": "Completed, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000004",
+            "jdp_validstatefrom": "On Break",
+            "jdp_validstateto": "Traveling, In Progress"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "name": "In Progress - Transitions",
+      "savedAt": "2026-04-03T00:00:00Z",
+      "propertyValues": {
+        "value": [
+          {
+            "id": "690970002-0003-0000-0000-000000000003",
+            "name": "In Progress",
+            "entityType": "bookingstatus"
+          }
+        ],
+        "transitionTable": "jdp_bookingstatustransition",
+        "fromStateFieldName": "jdp_validstatefrom",
+        "toStateFieldName": "jdp_validstateto"
+      },
+      "network": {
+        "mode": "online"
+      },
+      "device": {
+        "preset": "desktop"
+      },
+      "isControlDisabled": false,
+      "dataSource": "mock",
+      "dataRecords": {
+        "bookingstatus": [
+          {
+            "bookingstatusid": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#0078D4"
+          },
+          {
+            "bookingstatusid": "690970002-0002-0000-0000-000000000002",
+            "name": "Traveling",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#8764B8"
+          },
+          {
+            "bookingstatusid": "690970002-0003-0000-0000-000000000003",
+            "name": "In Progress",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#FF8C00"
+          },
+          {
+            "bookingstatusid": "690970002-0004-0000-0000-000000000004",
+            "name": "On Break",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#A0A0A0"
+          },
+          {
+            "bookingstatusid": "690970002-0005-0000-0000-000000000005",
+            "name": "Completed",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#107C10"
+          },
+          {
+            "bookingstatusid": "690970002-0006-0000-0000-000000000006",
+            "name": "Canceled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#D13438"
+          }
+        ],
+        "jdp_bookingstatustransition": [
+          {
+            "jdp_bookingstatustransitionid": "t0000001",
+            "jdp_validstatefrom": "Scheduled",
+            "jdp_validstateto": "Traveling, Canceled"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000002",
+            "jdp_validstatefrom": "Traveling",
+            "jdp_validstateto": "In Progress, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000003",
+            "jdp_validstatefrom": "In Progress",
+            "jdp_validstateto": "Completed, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000004",
+            "jdp_validstatefrom": "On Break",
+            "jdp_validstateto": "Traveling, In Progress"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "name": "Mobile - Slow 3G",
+      "savedAt": "2026-04-03T00:00:00Z",
+      "propertyValues": {
+        "value": [
+          {
+            "id": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "entityType": "bookingstatus"
+          }
+        ],
+        "transitionTable": "jdp_bookingstatustransition",
+        "fromStateFieldName": "jdp_validstatefrom",
+        "toStateFieldName": "jdp_validstateto"
+      },
+      "network": {
+        "mode": "slow3g"
+      },
+      "device": {
+        "preset": "iphone-14"
+      },
+      "isControlDisabled": false,
+      "dataSource": "mock",
+      "dataRecords": {
+        "bookingstatus": [
+          {
+            "bookingstatusid": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#0078D4"
+          },
+          {
+            "bookingstatusid": "690970002-0002-0000-0000-000000000002",
+            "name": "Traveling",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#8764B8"
+          },
+          {
+            "bookingstatusid": "690970002-0003-0000-0000-000000000003",
+            "name": "In Progress",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#FF8C00"
+          },
+          {
+            "bookingstatusid": "690970002-0004-0000-0000-000000000004",
+            "name": "On Break",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#A0A0A0"
+          },
+          {
+            "bookingstatusid": "690970002-0005-0000-0000-000000000005",
+            "name": "Completed",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#107C10"
+          },
+          {
+            "bookingstatusid": "690970002-0006-0000-0000-000000000006",
+            "name": "Canceled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#D13438"
+          }
+        ],
+        "jdp_bookingstatustransition": [
+          {
+            "jdp_bookingstatustransitionid": "t0000001",
+            "jdp_validstatefrom": "Scheduled",
+            "jdp_validstateto": "Traveling, Canceled"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000002",
+            "jdp_validstatefrom": "Traveling",
+            "jdp_validstateto": "In Progress, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000003",
+            "jdp_validstatefrom": "In Progress",
+            "jdp_validstateto": "Completed, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000004",
+            "jdp_validstatefrom": "On Break",
+            "jdp_validstateto": "Traveling, In Progress"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "name": "Offline Mode",
+      "savedAt": "2026-04-03T00:00:00Z",
+      "propertyValues": {
+        "value": [
+          {
+            "id": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "entityType": "bookingstatus"
+          }
+        ],
+        "transitionTable": "jdp_bookingstatustransition",
+        "fromStateFieldName": "jdp_validstatefrom",
+        "toStateFieldName": "jdp_validstateto"
+      },
+      "network": {
+        "mode": "offline"
+      },
+      "device": {
+        "preset": "desktop"
+      },
+      "isControlDisabled": false,
+      "dataSource": "mock",
+      "dataRecords": {
+        "bookingstatus": [
+          {
+            "bookingstatusid": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#0078D4"
+          },
+          {
+            "bookingstatusid": "690970002-0002-0000-0000-000000000002",
+            "name": "Traveling",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#8764B8"
+          },
+          {
+            "bookingstatusid": "690970002-0003-0000-0000-000000000003",
+            "name": "In Progress",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#FF8C00"
+          },
+          {
+            "bookingstatusid": "690970002-0004-0000-0000-000000000004",
+            "name": "On Break",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#A0A0A0"
+          },
+          {
+            "bookingstatusid": "690970002-0005-0000-0000-000000000005",
+            "name": "Completed",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#107C10"
+          },
+          {
+            "bookingstatusid": "690970002-0006-0000-0000-000000000006",
+            "name": "Canceled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#D13438"
+          }
+        ],
+        "jdp_bookingstatustransition": [
+          {
+            "jdp_bookingstatustransitionid": "t0000001",
+            "jdp_validstatefrom": "Scheduled",
+            "jdp_validstateto": "Traveling, Canceled"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000002",
+            "jdp_validstatefrom": "Traveling",
+            "jdp_validstateto": "In Progress, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000003",
+            "jdp_validstatefrom": "In Progress",
+            "jdp_validstateto": "Completed, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000004",
+            "jdp_validstatefrom": "On Break",
+            "jdp_validstateto": "Traveling, In Progress"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "name": "No Config - Status Label Only",
+      "savedAt": "2026-04-03T00:00:00Z",
+      "propertyValues": {
+        "value": [
+          {
+            "id": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "entityType": "bookingstatus"
+          }
+        ],
+        "transitionTable": "",
+        "fromStateFieldName": "",
+        "toStateFieldName": ""
+      },
+      "network": {
+        "mode": "online"
+      },
+      "device": {
+        "preset": "desktop"
+      },
+      "isControlDisabled": false,
+      "dataSource": "mock",
+      "dataRecords": {
+        "bookingstatus": [
+          {
+            "bookingstatusid": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#0078D4"
+          },
+          {
+            "bookingstatusid": "690970002-0002-0000-0000-000000000002",
+            "name": "Traveling",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#8764B8"
+          },
+          {
+            "bookingstatusid": "690970002-0003-0000-0000-000000000003",
+            "name": "In Progress",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#FF8C00"
+          },
+          {
+            "bookingstatusid": "690970002-0004-0000-0000-000000000004",
+            "name": "On Break",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#A0A0A0"
+          },
+          {
+            "bookingstatusid": "690970002-0005-0000-0000-000000000005",
+            "name": "Completed",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#107C10"
+          },
+          {
+            "bookingstatusid": "690970002-0006-0000-0000-000000000006",
+            "name": "Canceled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#D13438"
+          }
+        ],
+        "jdp_bookingstatustransition": [
+          {
+            "jdp_bookingstatustransitionid": "t0000001",
+            "jdp_validstatefrom": "Scheduled",
+            "jdp_validstateto": "Traveling, Canceled"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000002",
+            "jdp_validstatefrom": "Traveling",
+            "jdp_validstateto": "In Progress, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000003",
+            "jdp_validstatefrom": "In Progress",
+            "jdp_validstateto": "Completed, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000004",
+            "jdp_validstatefrom": "On Break",
+            "jdp_validstateto": "Traveling, In Progress"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "name": "Disabled (Read-Only)",
+      "savedAt": "2026-04-03T00:00:00Z",
+      "propertyValues": {
+        "value": [
+          {
+            "id": "690970002-0005-0000-0000-000000000005",
+            "name": "Completed",
+            "entityType": "bookingstatus"
+          }
+        ],
+        "transitionTable": "jdp_bookingstatustransition",
+        "fromStateFieldName": "jdp_validstatefrom",
+        "toStateFieldName": "jdp_validstateto"
+      },
+      "network": {
+        "mode": "online"
+      },
+      "device": {
+        "preset": "desktop"
+      },
+      "isControlDisabled": true,
+      "dataSource": "mock",
+      "dataRecords": {
+        "bookingstatus": [
+          {
+            "bookingstatusid": "690970002-0001-0000-0000-000000000001",
+            "name": "Scheduled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#0078D4"
+          },
+          {
+            "bookingstatusid": "690970002-0002-0000-0000-000000000002",
+            "name": "Traveling",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#8764B8"
+          },
+          {
+            "bookingstatusid": "690970002-0003-0000-0000-000000000003",
+            "name": "In Progress",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#FF8C00"
+          },
+          {
+            "bookingstatusid": "690970002-0004-0000-0000-000000000004",
+            "name": "On Break",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#A0A0A0"
+          },
+          {
+            "bookingstatusid": "690970002-0005-0000-0000-000000000005",
+            "name": "Completed",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#107C10"
+          },
+          {
+            "bookingstatusid": "690970002-0006-0000-0000-000000000006",
+            "name": "Canceled",
+            "msdyn_imageurl": "",
+            "msdyn_statuscolor": "#D13438"
+          }
+        ],
+        "jdp_bookingstatustransition": [
+          {
+            "jdp_bookingstatustransitionid": "t0000001",
+            "jdp_validstatefrom": "Scheduled",
+            "jdp_validstateto": "Traveling, Canceled"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000002",
+            "jdp_validstatefrom": "Traveling",
+            "jdp_validstateto": "In Progress, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000003",
+            "jdp_validstatefrom": "In Progress",
+            "jdp_validstateto": "Completed, On Break"
+          },
+          {
+            "jdp_bookingstatustransitionid": "t0000004",
+            "jdp_validstatefrom": "On Break",
+            "jdp_validstateto": "Traveling, In Progress"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "bookingstatus": {
+      "displayName": "Booking Status",
+      "primaryIdAttribute": "bookingstatusid",
+      "primaryNameAttribute": "name",
+      "columns": {
+        "bookingstatusid": {
+          "displayName": "Booking Status",
+          "type": "Uniqueidentifier"
+        },
+        "name": {
+          "displayName": "Name",
+          "type": "String"
+        },
+        "msdyn_statuscolor": {
+          "displayName": "Status Color",
+          "type": "String"
+        },
+        "msdyn_imageurl": {
+          "displayName": "Image URL",
+          "type": "String"
+        }
+      }
+    },
+    "jdp_bookingstatustransition": {
+      "displayName": "Booking Status Transition",
+      "primaryIdAttribute": "jdp_bookingstatustransitionid",
+      "columns": {
+        "jdp_bookingstatustransitionid": {
+          "displayName": "Booking Status Transition",
+          "type": "Uniqueidentifier"
+        },
+        "jdp_validstatefrom": {
+          "displayName": "Valid State From",
+          "type": "String"
+        },
+        "jdp_validstateto": {
+          "displayName": "Valid State To",
+          "type": "String"
+        }
+      }
+    }
+  }
+}
